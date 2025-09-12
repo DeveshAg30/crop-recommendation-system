@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='images/crop-icon.svg') }}" alt="Crop Icon" class="logo-icon">
+                <h1>Crop Recommendation System</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <!-- Hero Section -->
+            <section id="home" class="hero">
+                <div class="hero-content">
+                    <h2>Smart Crop Recommendations for Better Farming</h2>
+                    <p>Get AI-powered crop suggestions based on your soil and environmental conditions</p>
+                </div>
+            </section>
+
+            <!-- Input Form Section -->
+            <section class="form-section">
+                <div class="form-container">
+                    <h3>Enter Your Soil & Environmental Data</h3>
+                    <form id="cropForm" class="crop-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="nitrogen">Nitrogen (N)</label>
+                                <input type="number" id="nitrogen" name="N" step="0.01" placeholder="e.g., 90" required>
+                                <small>Nitrogen content in mg/kg</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phosphorus">Phosphorus (P)</label>
+                                <input type="number" id="phosphorus" name="P" step="0.01" placeholder="e.g., 42" required>
+                                <small>Phosphorus content in mg/kg</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="potassium">Potassium (K)</label>
+                                <input type="number" id="potassium" name="K" step="0.01" placeholder="e.g., 43" required>
+                                <small>Potassium content in mg/kg</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="temperature">Temperature</label>
+                                <input type="number" id="temperature" name="temperature" step="0.01" placeholder="e.g., 20.87" required>
+                                <small>Temperature in Celsius</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="humidity">Humidity</label>
+                                <input type="number" id="humidity" name="humidity" step="0.01" placeholder="e.g., 82.00" required>
+                                <small>Humidity in percentage</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="ph">pH Level</label>
+                                <input type="number" id="ph" name="ph" step="0.01" placeholder="e.g., 6.50" required>
+                                <small>Soil pH value</small>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="rainfall">Rainfall</label>
+                                <input type="number" id="rainfall" name="rainfall" step="0.01" placeholder="e.g., 202.93" required>
+                                <small>Rainfall in mm</small>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" id="validateBtn" class="btn btn-secondary">Validate Input</button>
+                            <button type="submit" id="predictBtn" class="btn btn-primary">Get Recommendation</button>
+                            <button type="button" id="clearBtn" class="btn btn-outline">Clear Form</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results" class="results-section" style="display: none;">
+                <div class="results-container">
+                    <h3>Crop Recommendation Results</h3>
+                    <div id="resultsContent" class="results-content"></div>
+                </div>
+            </section>
+
+            <!-- Loading Spinner -->
+            <div id="loading" class="loading-overlay" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p>Analyzing your data...</p>
+            </div>
+
+            <!-- About Section -->
+            <section id="about" class="about-section">
+                <div class="about-content">
+                    <h3>About This System</h3>
+                    <div class="about-grid">
+                        <div class="about-item">
+                            <div class="about-icon">🌱</div>
+                            <h4>AI-Powered</h4>
+                            <p>Uses advanced machine learning algorithms to analyze soil and environmental conditions</p>
+                        </div>
+                        <div class="about-item">
+                            <div class="about-icon">📊</div>
+                            <h4>Data-Driven</h4>
+                            <p>Based on comprehensive agricultural datasets with proven crop performance data</p>
+                        </div>
+                        <div class="about-item">
+                            <div class="about-icon">🎯</div>
+                            <h4>Accurate</h4>
+                            <p>Provides reliable crop recommendations to improve farming productivity</p>
+                        </div>
+                        <div class="about-item">
+                            <div class="about-icon">🌍</div>
+                            <h4>Accessible</h4>
+                            <p>Easy-to-use web interface accessible from any device with internet connection</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Crop Recommendation System. Built with AI/ML technology for better farming.</p>
+                <div class="footer-links">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Use</a>
+                    <a href="#support">Support</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

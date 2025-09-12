@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: crop-recommendation-app
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - SECRET_KEY=${SECRET_KEY:-fallback-secret-key}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - crop-network
+    depends_on:
+      - redis
+    labels:
+      - "com.crop-recommendation.service=app"
+      - "com.crop-recommendation.description=Main application service"
+
+  redis:
+    image: redis:7-alpine
+    container_name: crop-recommendation-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    networks:
+      - crop-network
+    labels:
+      - "com.crop-recommendation.service=cache"
+      - "com.crop-recommendation.description=Redis cache service"
+
+  nginx:
+    image: nginx:alpine
+    container_name: crop-recommendation-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+    restart: unless-stopped
+    depends_on:
+      - app
+    networks:
+      - crop-network
+    labels:
+      - "com.crop-recommendation.service=proxy"
+      - "com.crop-recommendation.description=Nginx reverse proxy"
+
+networks:
+  crop-network:
+    driver: bridge
+    labels:
+      - "com.crop-recommendation.network=main"
+
+volumes:
+  redis_data:
+    driver: local
+    labels:
+      - "com.crop-recommendation.volume=redis-data"
